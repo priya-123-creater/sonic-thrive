@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SONIC — an interactive experience that makes invisible sound waves visible."
+    >
+
+    <title>SONIC-See the Invisible</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ============================= -->
+    <!-- ACCESSIBILITY SKIP LINK       -->
+    <!-- ============================= -->
+
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+
+    <!-- ============================= -->
+    <!-- NAVIGATION                    -->
+    <!-- ============================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            SONIC
+        </div>
+
+        <nav aria-label="Main navigation">
+
+            <a href="#visualizer">
+                Visualizer
+            </a>
+
+            <a href="#journey">
+                Journey
+            </a>
+
+            <a href="#explore">
+                Explore
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </nav>
+
+        <button
+            id="accessibilityBtn"
+            class="accessibility-btn"
+            type="button"
+            aria-label="Open accessibility options"
+        >
+            ♿
+        </button>
+
+    </header>
+
+
+    <!-- ============================= -->
+    <!-- MAIN CONTENT                  -->
+    <!-- ============================= -->
+
+    <main id="main-content">
+
+
+        <!-- ============================= -->
+        <!-- HERO SECTION                  -->
+        <!-- ============================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    THRIVE // INVISIBLE PHENOMENA
+                </p>
+
+                <h1>
+                    SEE THE
+                    <span>INVISIBLE.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Sound is everywhere around us.
+                    We hear it every day — but we can't see it.
+                    SONIC transforms invisible sound waves
+                    into something you can explore.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a
+                        href="#visualizer"
+                        class="primary-btn"
+                    >
+                        Start Exploring →
+                    </a>
+
+                    <a
+                        href="#journey"
+                        class="secondary-btn"
+                    >
+                        How does sound work?
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Decorative wave -->
+
+            <div
+                class="hero-wave"
+                aria-hidden="true"
+            >
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+                <div class="wave-line"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- INTRODUCTION                  -->
+        <!-- ============================= -->
+
+        <section class="intro section">
+
+            <div class="section-label">
+                01 / THE INVISIBLE
+            </div>
+
+            <div class="intro-grid">
+
+                <h2>
+                    What if you could
+                    <span>see sound?</span>
+                </h2>
+
+                <div>
+
+                    <p>
+                        When something vibrates, it pushes and pulls
+                        the molecules around it. These tiny changes
+                        travel through the air as a wave.
+                    </p>
+
+                    <p>
+                        Your ears detect those pressure changes
+                        and your brain turns them into what we
+                        experience as sound.
+                    </p>
+
+                    <p class="highlight-text">
+                        SONIC lets you see that invisible journey.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- SOUND VISUALIZER              -->
+        <!-- ============================= -->
+
+        <section
+            id="visualizer"
+            class="visualizer-section section"
+        >
+
+            <div class="section-label">
+                02 / MAKE IT VISIBLE
+            </div>
+
+            <div class="visualizer-header">
+
+                <div>
+
+                    <h2>
+                        Sound
+                        <span>Visualizer</span>
+                    </h2>
+
+                    <p>
+                        Change the controls and watch the wave respond.
+                    </p>
+
+                </div>
+
+                <div class="live-indicator">
+                    <span></span>
+                    LIVE SIMULATION
+                </div>
+
+            </div>
+
+
+            <!-- Visualization -->
+
+            <div class="visualizer-card">
+
+                <div class="visualizer-top">
+
+                    <div>
+                        <span class="small-label">
+                            CURRENT FREQUENCY
+                        </span>
+
+                        <strong id="frequencyValue">
+                            440 Hz
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span class="small-label">
+                            WAVE STATUS
+                        </span>
+
+                        <strong id="waveStatus">
+                            READY
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <!-- Canvas -->
+
+                <div class="canvas-container">
+
+                    <canvas
+                        id="soundCanvas"
+                        aria-label="Animated visualization of a sound wave"
+                    >
+                    </canvas>
+
+                    <div class="canvas-center-label">
+                        SOUND WAVE
+                    </div>
+                     
+                    <div class="molecule-label">
+    AIR MOLECULES
+</div>
+</div>
+
+<!-- WHAT AM I SEEING? -->
+
+<div class="wave-info-panel" id="waveInfoPanel">
+
+    <div class="wave-info-title">
+        <span>◉</span>
+        WHAT AM I SEEING?
+    </div>
+
+    <p id="waveInfoText">
+        This visualization shows how air particles
+        respond when a sound wave travels through them.
+    </p>
+
+</div>
+
+<!-- Learning Controls -->
+
+<div class="wave-learning-controls">
+                </div>
+
+
+                <!-- Controls -->
+
+                <div class="controls">
+
+                    <!-- Frequency -->
+
+                    <div class="control-group">
+
+                        <div class="control-heading">
+
+                            <label for="frequency">
+                                Frequency
+                            </label>
+
+                            <span id="frequencyDisplay">
+                                440 Hz
+                            </span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="frequency"
+                            min="80"
+                            max="1000"
+                            value="440"
+                            step="10"
+                            aria-label="Sound frequency"
+                        >
+
+                        <div class="range-labels">
+                            <span>Low</span>
+                            <span>High</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Amplitude -->
+
+                    <div class="control-group">
+
+                        <div class="control-heading">
+
+                            <label for="amplitude">
+                                Amplitude
+                            </label>
+
+                            <span id="amplitudeDisplay">
+                                60%
+                            </span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="amplitude"
+                            min="10"
+                            max="100"
+                            value="60"
+                            step="1"
+                            aria-label="Sound amplitude"
+                        >
+
+                        <div class="range-labels">
+                            <span>Quiet</span>
+                            <span>Loud</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Speed -->
+
+                    <div class="control-group">
+
+                        <div class="control-heading">
+
+                            <label for="speed">
+                                Animation Speed
+                            </label>
+
+                            <span id="speedDisplay">
+                                1.0×
+                            </span>
+
+                        </div>
+
+                        <input
+                            type="range"
+                            id="speed"
+                            min="0.2"
+                            max="3"
+                            value="1"
+                            step="0.1"
+                            aria-label="Animation speed"
+                        >
+
+                        <div class="range-labels">
+                            <span>Slow</span>
+                            <span>Fast</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Play controls -->
+    
+<div class="wave-learning-controls">
+
+    <button
+        class="wave-topic-btn active"
+        data-topic="overview"
+        type="button"
+    >
+        ◉ Overview
+    </button>
+
+    <button
+        class="wave-topic-btn"
+        data-topic="compression"
+        type="button"
+    >
+        ● Compression
+    </button>
+
+    <button
+        class="wave-topic-btn"
+        data-topic="rarefaction"
+        type="button"
+    >
+        ○ Rarefaction
+    </button>
+
+    <button
+        class="wave-topic-btn"
+        data-topic="amplitude"
+        type="button"
+    >
+        ↕ Amplitude
+    </button>
+
+</div>
+
+
+                <div class="visualizer-actions">
+
+                    <button
+                        id="playBtn"
+                        class="primary-btn"
+                        type="button"
+                    >
+                        ▶ Play Sound
+                    </button>
+
+                    <button
+                        id="resetBtn"
+                        class="secondary-btn"
+                        type="button"
+                    >
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- SOUND JOURNEY                 -->
+        <!-- ============================= -->
+
+    
+<!-- ============================= -->
+<!-- INTERACTIVE SOUND JOURNEY     -->
+<!-- ============================= -->
+
+<section
+    id="journey"
+    class="journey-section section"
+>
+
+    <div class="section-label">
+        03 / THE JOURNEY
+    </div>
+
+    <div class="section-heading">
+
+        <h2>
+            Follow a
+            <span>sound wave.</span>
+        </h2>
+
+        <p>
+            Watch a sound wave travel from its source
+            through the air and into your brain.
+        </p>
+
+    </div>
+
+
+    <!-- Journey visualization -->
+
+    <div class="journey-visual">
+
+        <div class="journey-track">
+
+            <div class="journey-line"></div>
+
+            <div
+                class="journey-pulse"
+                id="journeyPulse"
+            ></div>
+
+
+            <!-- SOURCE -->
+
+            <button
+                class="journey-node active"
+                data-stage="source"
+                type="button"
+            >
+
+                <span class="journey-icon">
+                    🎵
+                </span>
+
+                <span class="journey-node-title">
+                    Vibration
+                </span>
+
+                <span class="journey-node-number">
+                    01
+                </span>
+
+            </button>
+
+
+            <!-- AIR -->
+
+            <button
+                class="journey-node"
+                data-stage="air"
+                type="button"
+            >
+
+                <span class="journey-icon">
+                    🌬️
+                </span>
+
+                <span class="journey-node-title">
+                    Air
+                </span>
+
+                <span class="journey-node-number">
+                    02
+                </span>
+
+            </button>
+
+
+            <!-- EAR -->
+
+            <button
+                class="journey-node"
+                data-stage="ear"
+                type="button"
+            >
+
+                <span class="journey-icon">
+                    👂
+                </span>
+
+                <span class="journey-node-title">
+                    Ear
+                </span>
+
+                <span class="journey-node-number">
+                    03
+                </span>
+
+            </button>
+
+
+            <!-- BRAIN -->
+
+            <button
+                class="journey-node"
+                data-stage="brain"
+                type="button"
+            >
+
+                <span class="journey-icon">
+                    🧠
+                </span>
+
+                <span class="journey-node-title">
+                    Brain
+                </span>
+
+                <span class="journey-node-number">
+                    04
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <!-- Journey explanation -->
+
+        <div class="journey-explanation">
+
+            <div class="journey-explanation-label">
+                CURRENT STAGE
+            </div>
+
+            <h3 id="journeyTitle">
+                Vibration
+            </h3>
+
+            <p id="journeyText">
+                A vibrating object creates changes
+                in the pressure of the surrounding air.
+            </p>
+
+        </div>
+
+
+        <!-- Journey controls -->
+
+        <div class="journey-controls">
+
+            <button
+                id="startJourneyBtn"
+                class="primary-btn"
+                type="button"
+            >
+                ▶ Start Sound Journey
+            </button>
+
+            <button
+                id="resetJourneyBtn"
+                class="secondary-btn"
+                type="button"
+            >
+                ↻ Reset Journey
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ============================= -->
+<!-- SOUND LAB                     -->
+<!-- ============================= -->
+
+<section
+    id="sound-lab"
+    class="sound-lab-section section"
+>
+
+    <div class="section-label">
+        04 / SOUND LAB
+    </div>
+
+    <div class="section-heading">
+
+        <h2>
+            Compare the
+            <span>invisible.</span>
+        </h2>
+
+        <p>
+            Change the frequency and see how pitch,
+            wavelength, and the shape of the wave change.
+        </p>
+
+    </div>
+
+
+    <div class="lab-grid">
+
+        <!-- LOW -->
+
+        <button
+            class="lab-card"
+            data-frequency="120"
+            type="button"
+        >
+
+            <div class="lab-card-top">
+                <span>01</span>
+                <span>LOW</span>
+            </div>
+
+            <div class="lab-wave low-wave">
+                ~~~~~
+            </div>
+
+            <h3>
+                Deep Sound
+            </h3>
+
+            <p>
+                120 Hz
+            </p>
+
+            <small>
+                Fewer cycles • Lower pitch
+            </small>
+
+        </button>
+
+
+        <!-- MEDIUM -->
+
+        <button
+            class="lab-card"
+            data-frequency="440"
+            type="button"
+        >
+
+            <div class="lab-card-top">
+                <span>02</span>
+                <span>MEDIUM</span>
+            </div>
+
+            <div class="lab-wave medium-wave">
+                ~~~~~~~~~
+            </div>
+
+            <h3>
+                Musical A
+            </h3>
+
+            <p>
+                440 Hz
+            </p>
+
+            <small>
+                Balanced frequency • Familiar pitch
+            </small>
+
+        </button>
+
+
+        <!-- HIGH -->
+
+        <button
+            class="lab-card"
+            data-frequency="800"
+            type="button"
+        >
+
+            <div class="lab-card-top">
+                <span>03</span>
+                <span>HIGH</span>
+            </div>
+
+            <div class="lab-wave high-wave">
+                ~~~~~~~~~~~~~~~
+            </div>
+
+            <h3>
+                High Tone
+            </h3>
+
+            <p>
+                800 Hz
+            </p>
+
+            <small>
+                More cycles • Higher pitch
+            </small>
+
+        </button>
+
+    </div>
+
+
+    <!-- Science explanation -->
+
+    <div class="lab-explanation">
+
+        <div class="lab-stat">
+
+            <span>
+                FREQUENCY
+            </span>
+
+            <strong id="labFrequency">
+                440 Hz
+            </strong>
+
+        </div>
+
+
+        <div class="lab-stat">
+
+            <span>
+                PITCH
+            </span>
+
+            <strong id="labPitch">
+                MEDIUM
+            </strong>
+
+        </div>
+
+
+        <div class="lab-stat">
+
+            <span>
+                WAVELENGTH
+            </span>
+
+            <strong id="labWavelength">
+                ≈ 0.78 m
+            </strong>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- ============================= -->
+        <!-- EXPLORE PRESETS               -->
+        <!-- ============================= -->
+
+        <section
+            id="explore"
+            class="explore-section section"
+        >
+
+            <div class="section-label">
+                04 / EXPLORE
+            </div>
+
+            <div class="section-heading">
+
+                <h2>
+                    Explore different
+                    <span>sounds.</span>
+                </h2>
+
+                <p>
+                    Choose a preset and watch the visualization change.
+                </p>
+
+            </div>
+
+
+            <div class="preset-grid">
+
+
+                <button
+                    class="preset-card"
+                    data-frequency="80"
+                    type="button"
+                >
+
+                    <span class="preset-icon">
+                        🎵
+                    </span>
+
+                    <span class="preset-name">
+                        Deep Bass
+                    </span>
+
+                    <span class="preset-frequency">
+                        80 Hz
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="preset-card"
+                    data-frequency="200"
+                    type="button"
+                >
+
+                    <span class="preset-icon">
+                        🎤
+                    </span>
+
+                    <span class="preset-name">
+                        Human Voice
+                    </span>
+
+                    <span class="preset-frequency">
+                        200 Hz
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="preset-card"
+                    data-frequency="440"
+                    type="button"
+                >
+
+                    <span class="preset-icon">
+                        🎹
+                    </span>
+
+                    <span class="preset-name">
+                        Musical A
+                    </span>
+
+                    <span class="preset-frequency">
+                        440 Hz
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="preset-card"
+                    data-frequency="800"
+                    type="button"
+                >
+
+                    <span class="preset-icon">
+                        🐦
+                    </span>
+
+                    <span class="preset-name">
+                        High Tone
+                    </span>
+
+                    <span class="preset-frequency">
+                        800 Hz
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- AI EXPLANATION                -->
+        <!-- ============================= -->
+
+        <section class="ai-section section">
+
+            <div class="ai-card">
+
+                <div class="ai-icon">
+                    ✦
+                </div>
+
+                <div class="ai-content">
+
+                    <div class="section-label">
+                        AI EXPLAINS
+                    </div>
+
+                    <h2>
+                        Why does the
+                        <span>wave look like this?</span>
+                    </h2>
+
+                    <p id="aiExplanation">
+
+                        This wave represents a medium-frequency
+                        sound. Move the controls above and I'll
+                        explain what changes.
+
+                    </p>
+
+                    <button
+                        id="explainBtn"
+                        class="primary-btn"
+                        type="button"
+                    >
+                        ✦ Explain My Wave
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- ACCESSIBILITY                -->
+        <!-- ============================= -->
+
+        <section
+            id="accessibility"
+            class="accessibility-section section"
+        >
+
+            <div class="section-label">
+                05 / ACCESSIBILITY
+            </div>
+
+            <div class="section-heading">
+
+                <h2>
+                    Designed for
+                    <span>everyone.</span>
+                </h2>
+
+                <p>
+                    Explore sound in a way that works for you.
+                </p>
+
+            </div>
+
+
+            <div class="accessibility-grid">
+
+                <button
+                    id="textSizeBtn"
+                    class="accessibility-card"
+                    type="button"
+                >
+
+                    <span>🔤</span>
+
+                    <strong>
+                        Larger Text
+                    </strong>
+
+                    <small>
+                        Increase reading size
+                    </small>
+
+                </button>
+
+
+                <button
+                    id="contrastBtn"
+                    class="accessibility-card"
+                    type="button"
+                >
+
+                    <span>◐</span>
+
+                    <strong>
+                        High Contrast
+                    </strong>
+
+                    <small>
+                        Improve visual clarity
+                    </small>
+
+                </button>
+
+
+                <button
+                    id="motionBtn"
+                    class="accessibility-card"
+                    type="button"
+                >
+
+                    <span>◌</span>
+
+                    <strong>
+                        Reduce Motion
+                    </strong>
+
+                    <small>
+                        Minimize animations
+                    </small>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ============================= -->
+        <!-- ABOUT                         -->
+        <!-- ============================= -->
+
+        <section
+            id="about"
+            class="about-section section"
+        >
+
+            <div class="about-content">
+
+                <div class="section-label">
+                    ABOUT SONIC
+                </div>
+
+                <h2>
+                    Making the
+                    <span>invisible visible.</span>
+                </h2>
+
+                <p>
+                    SONIC is an interactive educational experience
+                    created for THRIVE. It uses creative technology
+                    to turn an everyday invisible phenomenon —
+                    sound — into something people can see,
+                    explore and understand.
+                </p>
+
+            </div>
+
+            <div class="about-stat">
+
+                <strong>
+                    01
+                </strong>
+
+                <span>
+                    Invisible phenomenon
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ============================= -->
+    <!-- FOOTER                        -->
+    <!-- ============================= -->
+
+    <footer class="footer">
+
+        <div class="logo">
+            SONIC<span>//</span>
+        </div>
+
+        <p>
+            SEE THE INVISIBLE.
+        </p>
+
+        <p class="footer-small">
+            Created for THRIVE
+        </p>
+
+    </footer>
+
+
+    <!-- ============================= -->
+    <!-- JAVASCRIPT                    -->
+    <!-- ============================= -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
